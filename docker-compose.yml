@@ -1,0 +1,142 @@
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: stockflow-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./database/seed_large.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./database/indexes.sql:/docker-entrypoint-initdb.d/03-indexes.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+    networks:
+      - stockflow-network
+
+
+  product-service:
+    build:
+      context: ./services/product_service
+
+    image: stockflow-product:1.0
+    container_name: stockflow-product
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+
+    ports:
+      - "127.0.0.1:8001:8000"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - stockflow-network
+
+
+  inventory-service:
+    build:
+      context: ./services/inventory_service
+
+    image: stockflow-inventory:1.0
+    container_name: stockflow-inventory
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+
+    ports:
+      - "127.0.0.1:8002:8000"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - stockflow-network
+
+
+  order-service:
+    build:
+      context: ./services/order_service
+
+    image: stockflow-order:1.0
+    container_name: stockflow-order
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+
+    ports:
+      - "127.0.0.1:8003:8000"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - stockflow-network
+
+
+  frontend:
+    build:
+      context: ./frontend
+
+    image: stockflow-frontend:1.0
+    container_name: stockflow-frontend
+    restart: unless-stopped
+
+    environment:
+      PRODUCT_API: http://product-service:8000
+      INVENTORY_API: http://inventory-service:8000
+      ORDER_API: http://order-service:8000
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    depends_on:
+      - product-service
+      - inventory-service
+      - order-service
+
+    networks:
+      - stockflow-network
+
+
+volumes:
+  postgres_data:
+
+
+networks:
+  stockflow-network:
+    driver: bridge

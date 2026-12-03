@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# StockFlow AI
+.env
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.pytest_cache/
+*.log
