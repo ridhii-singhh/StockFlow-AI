@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: stockflow-config
+  namespace: stockflow
+data:
+  DB_HOST: "postgres"
+  DB_PORT: "5432"
+  PRODUCT_API: "http://product-service:8000"
+  INVENTORY_API: "http://inventory-service:8000"
+  ORDER_API: "http://order-service:8000"
