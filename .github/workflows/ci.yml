@@ -11,7 +11,7 @@ on:
 
 permissions:
   contents: read
-  packages: write
+
 
 jobs:
 
@@ -90,30 +90,29 @@ jobs:
         if: always()
         run: docker compose down -v
 
-
-      - name: Login to GitHub Container Registry
-        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
-        env:
-          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Export verified Docker images
+        if: success() && github.ref == 'refs/heads/main'
         run: |
-          echo "$GHCR_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          mkdir -p release
 
-      - name: Publish verified Docker images
-        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          REPO="${GITHUB_REPOSITORY,,}"
+          docker save \
+            stockflow-product:1.0 \
+            stockflow-inventory:1.0 \
+            stockflow-order:1.0 \
+            stockflow-frontend:1.0 \
+            | gzip > release/stockflow-images.tar.gz
 
-          for SERVICE in product inventory order frontend; do
-            IMAGE="ghcr.io/${REPO}-${SERVICE}"
+          echo "$GITHUB_SHA" > release/commit-sha.txt
 
-            docker tag "stockflow-${SERVICE}:1.0" "${IMAGE}:${GITHUB_SHA}"
-            docker tag "stockflow-${SERVICE}:1.0" "${IMAGE}:latest"
+          cd release
+          sha256sum stockflow-images.tar.gz > SHA256SUMS.txt
 
-            docker push "${IMAGE}:${GITHUB_SHA}"
-            docker push "${IMAGE}:latest"
-          done
-
-      - name: Logout from registry
-        if: always()
-        run: docker logout ghcr.io
-
+      - name: Upload verified release artifact
+        if: success() && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: stockflow-release
+          path: release/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
