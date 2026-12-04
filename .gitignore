@@ -230,3 +230,4 @@ __pycache__/
 .idea/
 .pytest_cache/
 *.log
+/release/
