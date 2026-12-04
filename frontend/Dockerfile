@@ -1,4 +1,5 @@
 FROM python:3.12-slim
+LABEL org.opencontainers.image.source="https://github.com/ridhii-singhh/StockFlow-AI"
 
 WORKDIR /app
 
@@ -15,4 +16,5 @@ COPY .streamlit/ .streamlit/
 EXPOSE 8501
 
 CMD ["python", "-m", "streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+
 

@@ -104,7 +104,7 @@ jobs:
           REPO="${GITHUB_REPOSITORY,,}"
 
           for SERVICE in product inventory order frontend; do
-            IMAGE="ghcr.io/${REPO}/${SERVICE}"
+            IMAGE="ghcr.io/${REPO}-${SERVICE}"
 
             docker tag "stockflow-${SERVICE}:1.0" "${IMAGE}:${GITHUB_SHA}"
             docker tag "stockflow-${SERVICE}:1.0" "${IMAGE}:latest"
@@ -116,3 +116,4 @@ jobs:
       - name: Logout from registry
         if: always()
         run: docker logout ghcr.io
+
