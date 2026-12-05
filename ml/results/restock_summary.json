@@ -1,0 +1,15 @@
+{
+    "total_products": 1000,
+    "critical_risk": 63,
+    "high_risk": 34,
+    "medium_risk": 118,
+    "low_risk": 785,
+    "products_requiring_restock": 215,
+    "total_restock_units": 5544,
+    "predicted_weekly_demand": 5266.6296999999995,
+    "restock_retail_value": 30975886.24,
+    "lead_time_days": 3,
+    "forecast_start": "2026-12-01",
+    "forecast_end": "2026-12-07",
+    "risk_method": "Rule-based classification"
+}

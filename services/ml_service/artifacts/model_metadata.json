@@ -1,0 +1,37 @@
+{
+    "selected_model": "Random Forest",
+    "validation_rmse": 1.6451256829847385,
+    "test_metrics": {
+        "MAE": 1.3100406957769233,
+        "RMSE": 2.3859387158050316,
+        "R2": -0.016497282337799346,
+        "WAPE": 171.39211811765196,
+        "Actual_Units": 38982.0,
+        "Predicted_Units": 36625.23549221252
+    },
+    "training_records": 234000,
+    "validation_records": 50000,
+    "testing_records": 51000,
+    "features": [
+        "category",
+        "price",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "quarter",
+        "is_weekend",
+        "lag_1",
+        "lag_3",
+        "lag_7",
+        "lag_14",
+        "lag_30",
+        "rolling_mean_7",
+        "rolling_mean_14",
+        "rolling_mean_30",
+        "rolling_std_7",
+        "rolling_std_14",
+        "rolling_std_30"
+    ],
+    "history_end": "2026-11-30",
+    "evaluation_type": "Rolling one-day-ahead"
+}

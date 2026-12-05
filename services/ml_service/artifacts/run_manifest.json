@@ -1,0 +1,78 @@
+{
+    "run_id": "20261205T064847478142Z",
+    "started_at": "2026-12-05T06:48:47.479414+00:00",
+    "status": "SUCCESS",
+    "stages": [
+        {
+            "name": "Data Extraction",
+            "duration_seconds": 3.43,
+            "status": "PASSED"
+        },
+        {
+            "name": "Exploratory Data Analysis",
+            "duration_seconds": 7.97,
+            "status": "PASSED"
+        },
+        {
+            "name": "Data Preprocessing",
+            "duration_seconds": 11.11,
+            "status": "PASSED"
+        },
+        {
+            "name": "Model Training",
+            "duration_seconds": 38.38,
+            "status": "PASSED"
+        },
+        {
+            "name": "Demand Forecasting",
+            "duration_seconds": 5.75,
+            "status": "PASSED"
+        },
+        {
+            "name": "Restocking Recommendations",
+            "duration_seconds": 1.62,
+            "status": "PASSED"
+        },
+        {
+            "name": "Pipeline Validation",
+            "duration_seconds": 1.92,
+            "status": "PASSED"
+        }
+    ],
+    "artifacts": {
+        "best_model.joblib": {
+            "size_bytes": 889612,
+            "sha256": "08ef16ef02d7b1ac35115228b71599973e2892dfea536e8d661b7068ced8ed9f"
+        },
+        "future_forecast.csv": {
+            "size_bytes": 286597,
+            "sha256": "09650f33e9dc8d2c65b4375b0d3ca1641d25819aa0d3bf3d4ff71f80c6eaa355"
+        },
+        "model_comparison.csv": {
+            "size_bytes": 1089,
+            "sha256": "0133c7186c1da14f7b5d0c74d812ccba6953376275318375f0262e43f063fe1e"
+        },
+        "model_metadata.json": {
+            "size_bytes": 957,
+            "sha256": "f1d6480d8427769e1b201486d9e1a1887b38eef047acfcf981f44bf738b4f369"
+        },
+        "restock_recommendations.csv": {
+            "size_bytes": 176935,
+            "sha256": "f0cc797458f1f6d81f9556183957123439c9df555ed83b68f18d854683e518fd"
+        },
+        "restock_summary.json": {
+            "size_bytes": 442,
+            "sha256": "998c71fb65d206c774a9cbdeacd84d87321beb61d3a27569585ba4849ba40d15"
+        },
+        "seven_day_metrics.json": {
+            "size_bytes": 358,
+            "sha256": "d76a67c3c343780ae0aa9401409b934866283ae2d5cf3e57c3449ed0e57b7a1f"
+        },
+        "validation_report.json": {
+            "size_bytes": 548,
+            "sha256": "614a085e2b2a9ee61bf09ef10d6c8b2d833086102b2af2df4a84ed1fa8b38e0e"
+        }
+    },
+    "completed_at": "2026-12-05T06:49:57.695672+00:00",
+    "total_duration_seconds": 70.22
+}

@@ -1,0 +1,17 @@
+{
+    "technical_validation": "PASSED",
+    "model": "Random Forest",
+    "test_metrics": {
+        "MAE": 1.3100406957769233,
+        "RMSE": 2.3859387158050316,
+        "R2": -0.016497282337799346,
+        "WAPE": 171.39211811765196,
+        "Actual_Units": 38982.0,
+        "Predicted_Units": 36625.23549221252
+    },
+    "quality_warnings": [
+        "Negative R2: weak SKU-level prediction performance",
+        "WAPE above 100 percent: high relative forecast error"
+    ],
+    "deployment_scope": "Academic proof of concept"
+}

@@ -231,3 +231,23 @@ __pycache__/
 .pytest_cache/
 *.log
 /release/
+
+# Generated ML datasets and model files
+/ml/data/*.csv
+/ml/models/*.joblib
+/ml/models/*.pkl
+
+# Generated ML files
+/ml/data/
+/ml/models/
+/ml/runs/
+/ml/results/test_predictions.csv
+/ml/results/seven_day_backtest.csv
+
+# Generated application release
+/release/
+
+# Python cache
+__pycache__/
+*.pyc
+

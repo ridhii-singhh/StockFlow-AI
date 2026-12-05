@@ -9,3 +9,5 @@ data:
   PRODUCT_API: "http://product-service:8000"
   INVENTORY_API: "http://inventory-service:8000"
   ORDER_API: "http://order-service:8000"
+  ML_API: "http://ml-service:8000"
+

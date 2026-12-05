@@ -54,6 +54,7 @@ $services = @(
     @{Name="product-service"; Image="stockflow-product"},
     @{Name="inventory-service"; Image="stockflow-inventory"},
     @{Name="order-service"; Image="stockflow-order"},
+    @{Name="ml-service"; Image="stockflow-ml"},
     @{Name="frontend"; Image="stockflow-frontend"}
 )
 
@@ -96,3 +97,4 @@ Check-Result "HPA verification failed"
 
 Write-Host "All application rollouts completed successfully" -ForegroundColor Green
 Write-Host "Release: $commit"
+

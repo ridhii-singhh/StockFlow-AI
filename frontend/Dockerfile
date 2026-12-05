@@ -11,10 +11,12 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --timeout 120 --retries 10 -r requirements.txt
 
 COPY app.py .
+COPY pages/ ./pages/
 COPY .streamlit/ .streamlit/
 
 EXPOSE 8501
 
 CMD ["python", "-m", "streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+
 
 

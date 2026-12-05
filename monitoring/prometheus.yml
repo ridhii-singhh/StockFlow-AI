@@ -19,7 +19,7 @@ scrape_configs:
     relabel_configs:
       - source_labels: [__meta_kubernetes_pod_label_app]
         action: keep
-        regex: product-service|inventory-service|order-service
+        regex: product-service|inventory-service|order-service|ml-service
 
       - source_labels: [__meta_kubernetes_pod_container_port_number]
         action: keep
@@ -34,3 +34,4 @@ scrape_configs:
 
       - source_labels: [__meta_kubernetes_pod_name]
         target_label: pod
+

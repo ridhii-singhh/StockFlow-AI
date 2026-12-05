@@ -1,0 +1,12 @@
+{
+    "model": "Random Forest",
+    "forecast_horizon": 7,
+    "backtest_start": "2026-11-24",
+    "backtest_end": "2026-11-30",
+    "records": 7000,
+    "daily_MAE": 1.332278912287575,
+    "daily_RMSE": 2.3818681790575438,
+    "weekly_SKU_MAE": 5.051267408166816,
+    "total_actual_units": 5274.0,
+    "total_predicted_units": 5304.037957964751
+}
