@@ -1,4 +1,3 @@
-
 services:
 
   postgres:
@@ -15,10 +14,10 @@ services:
       - "127.0.0.1:5432:5432"
 
     volumes:
-      - postgres_data:/var/lib/postgresql/data
       - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
       - ./database/seed_large.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
       - ./database/indexes.sql:/docker-entrypoint-initdb.d/03-indexes.sql:ro
+      - postgres_data:/var/lib/postgresql/data
 
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
@@ -28,7 +27,6 @@ services:
 
     networks:
       - stockflow-network
-
 
   product-service:
     build:
@@ -55,7 +53,6 @@ services:
     networks:
       - stockflow-network
 
-
   inventory-service:
     build:
       context: ./services/inventory_service
@@ -80,7 +77,6 @@ services:
 
     networks:
       - stockflow-network
-
 
   order-service:
     build:
@@ -107,6 +103,19 @@ services:
     networks:
       - stockflow-network
 
+  ml-service:
+    build:
+      context: ./services/ml_service
+
+    image: stockflow-ml:1.0
+    container_name: stockflow-ml
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8004:8000"
+
+    networks:
+      - stockflow-network
 
   frontend:
     build:
@@ -120,6 +129,7 @@ services:
       PRODUCT_API: http://product-service:8000
       INVENTORY_API: http://inventory-service:8000
       ORDER_API: http://order-service:8000
+      ML_API: http://ml-service:8000
 
     ports:
       - "127.0.0.1:8501:8501"
@@ -128,14 +138,13 @@ services:
       - product-service
       - inventory-service
       - order-service
+      - ml-service
 
     networks:
       - stockflow-network
 
-
 volumes:
   postgres_data:
-
 
 networks:
   stockflow-network:
