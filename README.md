@@ -310,4 +310,5 @@ Additional final screenshots should be placed in `results/final-evidence/screens
 
 ## Team
 
-Digital Transformation-I — Group 6. Add the verified names, institutional identifiers and actual individual contributions before submission.
+Digital Transformation-I — Group 6. Mtech DSAI 1st year 2026-2027 session
+
